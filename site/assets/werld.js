@@ -398,14 +398,12 @@ const LANGS = { ar: "Arabic", ru: "Russian", uk: "Ukrainian", zh: "Chinese", ja:
   // ---------- METHOD ----------
   function renderMethod() {
     const e = feed.engine;
-    const agent = e.agents && e.agents[0];
     $("#pipeline").innerHTML =
 `<b>$</b> werld status
-  engine      Binning.AI Intel Engine · collector <em>${esc(agent ? agent.name : "?")}</em> ${esc(agent ? agent.status : "")}
-  archive     ${Number(e.items_total || 0).toLocaleString()} reports collected to date
+  engine      Binning.AI Intel Engine · ${e.ok ? "live" : "catching up"}
   last ingest ${esc(e.last_ingest ? ago(e.last_ingest) : "unknown")}
   this build  ${e.pulled} scanned → ${e.new ?? e.kept} new → ${feed.stories.length} live stories
-  archive     ${Number(e.archive || 0).toLocaleString()} reports kept by WERLD/ · story codes never change
+  codes       story codes never change
   window      last ${feed.window_hours} hours · built ${esc(ago(feed.generated))}
 
 <b>$</b> werld pipeline
